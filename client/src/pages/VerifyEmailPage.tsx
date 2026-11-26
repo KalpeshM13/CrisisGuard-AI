@@ -53,16 +53,16 @@ export const VerifyEmailPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
+    <div className="min-h-screen min-h-[100dvh] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-3 xs:p-4">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-red-600 rounded-2xl mb-4">
-            <ShieldCheckIcon className="h-10 w-10 text-white" />
+        <div className="text-center mb-6 xs:mb-8">
+          <div className="inline-flex items-center justify-center w-14 h-14 xs:w-16 xs:h-16 bg-red-600 rounded-xl xs:rounded-2xl mb-3 xs:mb-4">
+            <ShieldCheckIcon className="h-8 w-8 xs:h-10 xs:w-10 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-white">CrisisGuard AI</h1>
+          <h1 className="text-2xl xs:text-3xl font-bold text-white">CrisisGuard AI</h1>
         </div>
 
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-8">
+        <div className="bg-white dark:bg-slate-800 rounded-xl xs:rounded-2xl shadow-2xl p-5 xs:p-6 sm:p-8">
           <div className="text-center">
             {status === 'loading' && (
               <>

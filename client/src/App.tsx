@@ -114,10 +114,10 @@ const AppContent = () => {
 
   return (
     <GeolocationProvider>
-      <div className="min-h-screen bg-background-light dark:bg-background-dark pb-20 md:pb-0">
+      <div className="min-h-screen min-h-[100dvh] bg-background-light dark:bg-background-dark pb-24 md:pb-0">
         <Navbar />
         <SOSButton />
-        <main className="max-w-7xl mx-auto px-4 py-4 md:pt-20">
+        <main className="max-w-7xl mx-auto px-3 xs:px-4 sm:px-6 lg:px-8 py-3 xs:py-4 md:pt-20">
           <AnimatedRoutes />
         </main>
       </div>

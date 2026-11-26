@@ -158,7 +158,7 @@ export const GuidesPage = () => {
         </h2>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 xs:gap-3 mb-4 xs:mb-6">
         {disasterTypes.map((disaster, index) => {
           const isActive = selectedDisaster === disaster.type;
           const Icon = disaster.icon;
@@ -171,7 +171,7 @@ export const GuidesPage = () => {
               transition={{ delay: index * 0.05 }}
               onClick={() => { setSelectedDisaster(disaster.type); setGuide(''); }}
               className={cn(
-                'p-4 rounded-2xl text-center transition-all relative overflow-hidden',
+                'p-3 xs:p-4 rounded-xl xs:rounded-2xl text-center transition-all relative overflow-hidden',
                 isActive
                   ? colorMap[disaster.type]
                   : 'bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-primary/50'
@@ -190,8 +190,8 @@ export const GuidesPage = () => {
                 'relative z-10',
                 isActive ? 'text-white' : iconColorMap[disaster.type]
               )}>
-                <Icon className="w-10 h-10 mx-auto mb-2" />
-                <span className="font-semibold text-sm">
+                <Icon className="w-7 h-7 xs:w-8 xs:h-8 sm:w-10 sm:h-10 mx-auto mb-1 xs:mb-2" />
+                <span className="font-semibold text-xs xs:text-sm">
                   {t(disaster.label)}
                 </span>
               </div>
@@ -210,7 +210,7 @@ export const GuidesPage = () => {
         >
           <Card className="overflow-hidden">
             <div className="bg-gradient-to-r from-slate-50 to-white dark:from-surface-dark dark:to-surface-dark p-4 border-b border-border-light dark:border-border-dark">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-2 xs:gap-0">
                 <div className="flex items-center space-x-3">
                   {(() => {
                     const Icon = disasterTypes.find(d => d.type === selectedDisaster)?.icon;
@@ -220,16 +220,16 @@ export const GuidesPage = () => {
                     {t(`guides.${selectedDisaster}`)} Guide
                   </h3>
                 </div>
-                <div className="flex items-center space-x-2">
+                <div className="flex flex-wrap items-center gap-1 xs:gap-2">
                   {guide && (
                     <>
                       <Button variant="ghost" size="sm" onClick={handlePrint}>
                         <PrinterIcon className="w-4 h-4 mr-1" />
-                        {t('guides.printGuide')}
+                        <span className="hidden xs:inline">{t('guides.printGuide')}</span>
                       </Button>
                       <Button variant="ghost" size="sm" onClick={handleSaveOffline}>
                         <ArrowDownTrayIcon className="w-4 h-4 mr-1" />
-                        {t('guides.saveOffline')}
+                        <span className="hidden xs:inline">{t('guides.saveOffline')}</span>
                       </Button>
                     </>
                   )}

@@ -132,12 +132,12 @@ export const MedicalPage = () => {
       animate={{ opacity: 1, y: 0 }}
       className="max-w-4xl mx-auto pb-24 md:pb-6"
     >
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold text-text-primary-light dark:text-text-primary-dark flex items-center">
-          <HeartSolidIcon className="h-8 w-8 text-danger mr-2" />
+      <div className="flex flex-col xs:flex-row xs:justify-between xs:items-center gap-3 xs:gap-0 mb-4 xs:mb-6">
+        <h2 className="text-xl xs:text-2xl font-bold text-text-primary-light dark:text-text-primary-dark flex items-center">
+          <HeartSolidIcon className="h-6 w-6 xs:h-8 xs:w-8 text-danger mr-2" />
           {t('medical.title')}
         </h2>
-        <div className="flex space-x-3">
+        <div className="flex space-x-2 xs:space-x-3">
           {!isEditing && (
             <Button onClick={() => setShowShareModal(true)} className="flex items-center">
               <ShareIcon className="w-4 h-4 mr-2" />
@@ -170,10 +170,10 @@ export const MedicalPage = () => {
           'transition-all duration-500'
         )} />
         
-        <div className="p-6 md:p-8">
-          <div className="flex flex-col md:flex-row items-start md:items-center space-y-4 md:space-y-0 md:space-x-6">
+        <div className="p-4 xs:p-5 sm:p-6 md:p-8">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6">
             <div className="relative group">
-              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center shadow-glow-primary">
+              <div className="w-16 h-16 xs:w-20 xs:h-20 sm:w-24 sm:h-24 rounded-xl xs:rounded-2xl bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center shadow-glow-primary">
                 {profile.fullName ? (
                   <span className="text-3xl font-bold text-white">
                     {profile.fullName.charAt(0).toUpperCase()}
@@ -198,10 +198,10 @@ export const MedicalPage = () => {
                   value={profile.fullName}
                   onChange={handleChange}
                   placeholder="Enter your name"
-                  className="text-2xl md:text-3xl font-bold bg-transparent border-b-2 border-primary focus:outline-none w-full pb-1"
+                  className="text-xl xs:text-2xl md:text-3xl font-bold bg-transparent border-b-2 border-primary focus:outline-none w-full pb-1"
                 />
               ) : (
-                <h3 className="text-2xl md:text-3xl font-bold text-text-primary-light dark:text-text-primary-dark">
+                <h3 className="text-xl xs:text-2xl md:text-3xl font-bold text-text-primary-light dark:text-text-primary-dark">
                   {profile.fullName || t('medical.notSpecified')}
                 </h3>
               )}
@@ -242,7 +242,7 @@ export const MedicalPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 xs:gap-6 mt-6 xs:mt-8">
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark mb-4">
                 {t('medical.personalInfo')}
@@ -296,7 +296,7 @@ export const MedicalPage = () => {
             <h4 className="text-xs font-semibold uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark mb-4">
               {t('medical.criticalInfo')}
             </h4>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 xs:gap-4">
               <CriticalInfoField
                 label={t('medical.allergies')}
                 value={profile.allergies}
@@ -356,7 +356,7 @@ export const MedicalPage = () => {
             </div>
 
             {profile.files && profile.files.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
                 {profile.files.map((file: MedicalFile) => (
                   <motion.div
                     key={file.id}

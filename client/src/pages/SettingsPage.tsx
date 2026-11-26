@@ -159,8 +159,8 @@ export const SettingsPage = () => {
                   key={index}
                   className="p-4 bg-background-light dark:bg-background-dark rounded-xl border border-border-light dark:border-border-dark"
                 >
-                  <div className="flex items-start gap-4">
-                    <div className="flex-1 grid gap-4 sm:grid-cols-3">
+                  <div className="flex flex-col sm:flex-row items-start gap-3 xs:gap-4">
+                    <div className="flex-1 w-full grid gap-3 xs:gap-4 grid-cols-1 xs:grid-cols-2 sm:grid-cols-3">
                       <div>
                         <label className="block text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark mb-1">
                           Name

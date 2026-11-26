@@ -104,7 +104,7 @@ export const PredictionPage = ({ coords }: Props) => {
         </Button>
       </div>
 
-      <div className="flex items-center gap-4 text-text-secondary-light dark:text-text-secondary-dark">
+      <div className="flex flex-wrap items-center gap-3 xs:gap-4 text-text-secondary-light dark:text-text-secondary-dark">
         <div className="flex items-center gap-2">
           <MapPinIcon className="h-5 w-5" />
           <span className="text-sm font-mono">
@@ -147,7 +147,7 @@ export const PredictionPage = ({ coords }: Props) => {
             </div>
 
             {prediction.threats && prediction.threats.length > 0 && (
-              <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 {prediction.threats.map((threat, index) => (
                   <div
                     key={index}

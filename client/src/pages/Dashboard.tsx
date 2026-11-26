@@ -189,10 +189,10 @@ const handleBitchat = () => {
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="space-y-6 pb-24 md:pb-6"
+      className="space-y-4 xs:space-y-5 sm:space-y-6 pb-24 md:pb-6"
     >
       <motion.div variants={itemVariants}>
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 dark:from-black dark:via-slate-900 dark:to-black p-6 md:p-8 text-white">
+        <div className="relative rounded-2xl xs:rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 dark:from-black dark:via-slate-900 dark:to-black p-4 xs:p-5 sm:p-6 md:p-8 text-white">
           <div className="absolute inset-0 mesh-gradient animate-mesh opacity-60" />
           <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/20 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2" />
@@ -222,7 +222,7 @@ const handleBitchat = () => {
               </div>
             </div>
 
-            <h1 className="text-3xl md:text-4xl font-extrabold mb-1 tracking-tight text-white">
+            <h1 className="text-xl xs:text-2xl sm:text-3xl md:text-4xl font-extrabold mb-1 tracking-tight text-white">
               {weatherLoading ? (
                 <div className="h-10 w-48 bg-white/10 rounded animate-pulse" />
               ) : error ? (
@@ -247,7 +247,7 @@ const handleBitchat = () => {
             <p className="text-white/60 text-xs md:text-sm mt-1">Current local atmospheric & disaster conditions</p>
           </div>
 
-          <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 xs:gap-4 mt-6 xs:mt-8">
             {weatherLoading ? (
               <>
                 <SkeletonCard />
@@ -319,24 +319,24 @@ const handleBitchat = () => {
       </motion.div>
 
       <motion.div variants={itemVariants}>
-        <div className="bg-black border-2 border-dashed border-white/60 rounded-lg p-4 md:p-5 scanlines">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 flex items-center justify-center bg-white/10 rounded border border-white/30">
-                <SignalIcon className="h-5 w-5 text-white" />
+        <div className="bg-black border-2 border-dashed border-white/60 rounded-lg p-3 xs:p-4 md:p-5 scanlines">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 xs:gap-4">
+            <div className="flex items-start xs:items-center gap-3 xs:gap-4 min-w-0">
+              <div className="w-9 h-9 xs:w-10 xs:h-10 flex-shrink-0 flex items-center justify-center bg-white/10 rounded border border-white/30">
+                <SignalIcon className="h-4 w-4 xs:h-5 xs:w-5 text-white" />
               </div>
-              <div>
-                <h4 className="font-dotmatrix text-xl md:text-2xl text-white tracking-wider">
-                  BITCHAT — OFFLINE MESH MESSAGING<span className="animate-blink">_</span>
+              <div className="min-w-0">
+                <h4 className="font-dotmatrix text-base xs:text-lg sm:text-xl md:text-2xl text-white tracking-wider leading-tight">
+                  BITCHAT — OFFLINE MESH<span className="hidden xs:inline"> MESSAGING</span><span className="animate-blink">_</span>
                 </h4>
-                <p className="font-dotmatrix text-sm text-white/60 mt-1 tracking-wide">
-                  Peer-to-peer • Bluetooth mesh • No internet required
+                <p className="font-dotmatrix text-xs xs:text-sm text-white/60 mt-0.5 xs:mt-1 tracking-wide">
+                  Peer-to-peer • Bluetooth mesh • No internet
                 </p>
               </div>
             </div>
             <button 
               onClick={handleBitchat}
-              className="px-5 py-2.5 bg-black border-2 border-white font-dotmatrix text-white text-lg tracking-wider hover:bg-white hover:text-black transition-colors duration-150 whitespace-nowrap"
+              className="w-full sm:w-auto px-4 xs:px-5 py-2 xs:py-2.5 bg-black border-2 border-white font-dotmatrix text-white text-base xs:text-lg tracking-wider hover:bg-white hover:text-black transition-colors duration-150 whitespace-nowrap"
               aria-label="Launch Bitchat"
             >
               LAUNCH BITCHAT
@@ -349,7 +349,7 @@ const handleBitchat = () => {
         <h3 className="text-lg font-bold text-text-primary-light dark:text-text-primary-dark mb-4 px-1">
           Quick Actions
         </h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 xs:gap-4">
           {quickActions.map((action) => {
             const colors = colorMap[action.color];
             return (
@@ -361,7 +361,7 @@ const handleBitchat = () => {
                 <Link
                   to={action.href}
                   className={cn(
-                    'flex flex-col items-center justify-center p-6 rounded-2xl',
+                    'flex flex-col items-center justify-center p-4 xs:p-5 sm:p-6 rounded-xl xs:rounded-2xl',
                     'bg-surface-light dark:bg-surface-dark',
                     'border border-border-light dark:border-border-dark',
                     'hover:shadow-lg hover:border-primary/30',
@@ -369,16 +369,16 @@ const handleBitchat = () => {
                   )}
                 >
                   <div className={cn(
-                    'p-4 rounded-2xl mb-3',
+                    'p-3 xs:p-4 rounded-xl xs:rounded-2xl mb-2 xs:mb-3',
                     colors.bg,
                     'group-hover:scale-110 transition-transform duration-300'
                   )}>
-                    <action.icon className={cn('h-7 w-7', colors.icon)} />
+                    <action.icon className={cn('h-5 w-5 xs:h-6 xs:w-6 sm:h-7 sm:w-7', colors.icon)} />
                   </div>
-                  <span className="text-sm font-semibold text-text-primary-light dark:text-text-primary-dark text-center">
+                  <span className="text-xs xs:text-sm font-semibold text-text-primary-light dark:text-text-primary-dark text-center leading-tight">
                     {t(action.label)}
                   </span>
-                  <ArrowRightIcon className="w-4 h-4 mt-2 text-text-secondary-light dark:text-text-secondary-dark opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
+                  <ArrowRightIcon className="w-4 h-4 mt-2 text-text-secondary-light dark:text-text-secondary-dark opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all hidden sm:block" />
                 </Link>
               </motion.div>
             );

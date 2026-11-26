@@ -174,8 +174,8 @@ export function Navbar() {
         </div>
       </nav>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-surface-light/90 dark:bg-surface-dark/90 backdrop-blur-xl border-t border-border-light dark:border-border-dark">
-        <div className="flex items-center justify-around h-16">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-surface-light/90 dark:bg-surface-dark/90 backdrop-blur-xl border-t border-border-light dark:border-border-dark safe-bottom">
+        <div className="flex items-center justify-around h-16" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
           {navItems.map((item) => {
             const isActive = location.pathname === item.path;
             return (
@@ -183,7 +183,7 @@ export function Navbar() {
                 key={item.path}
                 to={item.path}
                 className={cn(
-                  'relative flex flex-col items-center justify-center flex-1 h-full',
+                  'relative flex flex-col items-center justify-center flex-1 h-full min-w-0 px-1',
                   isActive ? 'text-primary dark:text-primary-light' : 'text-text-secondary-light dark:text-text-secondary-dark'
                 )}
               >
@@ -198,8 +198,8 @@ export function Navbar() {
                     />
                   )}
                 </AnimatePresence>
-                <item.icon className="w-5 h-5 mb-1" />
-                <span className="text-[10px] font-medium">{t(item.label)}</span>
+                <item.icon className="w-5 h-5 xs:w-6 xs:h-6 mb-0.5" />
+                <span className="text-[9px] xs:text-[10px] font-medium truncate max-w-full">{t(item.label)}</span>
               </Link>
             );
           })}

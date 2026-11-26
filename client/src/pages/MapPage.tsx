@@ -307,7 +307,7 @@ export const MapPage = ({ coords }: Props) => {
   }
 
   return (
-    <div className="relative h-[calc(100vh-140px)] md:h-[calc(100vh-80px)] rounded-2xl overflow-hidden border border-border-light dark:border-border-dark">
+    <div className="relative h-[calc(100vh-160px)] h-[calc(100dvh-160px)] xs:h-[calc(100vh-140px)] xs:h-[calc(100dvh-140px)] md:h-[calc(100vh-80px)] md:h-[calc(100dvh-80px)] rounded-xl xs:rounded-2xl overflow-hidden border border-border-light dark:border-border-dark">
       <MapContainer
         center={[coords.lat, coords.lng]}
         zoom={13}
@@ -376,7 +376,7 @@ export const MapPage = ({ coords }: Props) => {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: -320, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-            className="absolute top-4 left-4 bottom-4 w-80 z-[400] flex flex-col"
+            className="absolute top-2 left-2 bottom-2 right-2 xs:top-3 xs:left-3 xs:bottom-3 xs:right-auto sm:top-4 sm:left-4 sm:bottom-4 w-auto xs:w-72 sm:w-80 z-[400] flex flex-col"
           >
             <div className="flex-1 glass rounded-2xl shadow-2xl flex flex-col overflow-hidden">
               <div className="p-4 border-b border-border-light dark:border-border-dark">
@@ -493,7 +493,7 @@ export const MapPage = ({ coords }: Props) => {
         </motion.button>
       )}
 
-      <div className="absolute bottom-4 right-4 z-[400] glass px-3 py-2 rounded-xl text-xs">
+      <div className="absolute bottom-2 right-2 xs:bottom-3 xs:right-3 sm:bottom-4 sm:right-4 z-[400] glass px-2 py-1.5 xs:px-3 xs:py-2 rounded-lg xs:rounded-xl text-[10px] xs:text-xs hidden xs:block">
         <div className="font-medium mb-2 text-text-secondary-light dark:text-text-secondary-dark">{t('map.legend')}</div>
         <div className="space-y-1">
           <div className="flex items-center gap-2">

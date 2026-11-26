@@ -83,10 +83,11 @@ export function SOSButton() {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         onClick={handleSOSClick}
-        className="fixed bottom-24 right-4 z-[10000] w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-red-500 to-red-700 rounded-full shadow-lg shadow-red-500/50 flex items-center justify-center hover:shadow-red-500/70 transition-shadow"
+        className="fixed bottom-28 right-3 xs:bottom-24 xs:right-4 z-[10000] w-14 h-14 xs:w-16 xs:h-16 md:w-20 md:h-20 bg-gradient-to-br from-red-500 to-red-700 rounded-full shadow-lg shadow-red-500/50 flex items-center justify-center hover:shadow-red-500/70 transition-shadow"
+        style={{ bottom: `calc(env(safe-area-inset-bottom, 0px) + 6.5rem)` }}
         title="Send SOS"
       >
-        <ExclamationTriangleIcon className="w-8 h-8 md:w-10 md:h-10 text-white" />
+        <ExclamationTriangleIcon className="w-7 h-7 xs:w-8 xs:h-8 md:w-10 md:h-10 text-white" />
       </motion.button>
 
       <AnimatePresence>

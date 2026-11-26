@@ -48,22 +48,22 @@ export const SharedProfilePage = () => {
   if (!profile) return null;
 
   return (
-    <div className="min-h-screen bg-slate-100 dark:bg-slate-900 p-4">
+    <div className="min-h-screen min-h-[100dvh] bg-slate-100 dark:bg-slate-900 p-3 xs:p-4">
       <div className="max-w-2xl mx-auto">
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden border-t-8 border-red-600">
-          <div className="bg-red-50 dark:bg-red-900/20 p-6 border-b border-red-100 dark:border-red-900/30">
-            <div className="flex items-center space-x-4">
-              <div className="bg-red-100 dark:bg-red-900/30 p-3 rounded-full">
-                <HeartIcon className="h-8 w-8 text-red-600" />
+        <div className="bg-white dark:bg-slate-800 rounded-xl xs:rounded-2xl shadow-xl overflow-hidden border-t-8 border-red-600">
+          <div className="bg-red-50 dark:bg-red-900/20 p-4 xs:p-6 border-b border-red-100 dark:border-red-900/30">
+            <div className="flex items-center space-x-3 xs:space-x-4">
+              <div className="bg-red-100 dark:bg-red-900/30 p-2 xs:p-3 rounded-full">
+                <HeartIcon className="h-6 w-6 xs:h-8 xs:w-8 text-red-600" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Medical Emergency ID</h1>
-                <p className="text-sm text-slate-500">Shared by CrisisGuard User</p>
+                <h1 className="text-lg xs:text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Medical Emergency ID</h1>
+                <p className="text-xs xs:text-sm text-slate-500">Shared by CrisisGuard User</p>
               </div>
             </div>
           </div>
 
-          <div className="p-6 space-y-6">
+          <div className="p-4 xs:p-6 space-y-4 xs:space-y-6">
             <div className="flex items-start space-x-4">
               <UserCircleIcon className="h-6 w-6 text-slate-400 mt-1" />
               <div>
@@ -92,7 +92,7 @@ export const SharedProfilePage = () => {
               </div>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 xs:gap-4">
               <div className="bg-red-50 dark:bg-red-900/20 p-4 rounded-xl">
                 <p className="text-sm font-bold text-red-700 dark:text-red-300 mb-1">⚠️ Allergies</p>
                 <p className="text-slate-800 dark:text-white">{profile.allergies || 'None'}</p>
